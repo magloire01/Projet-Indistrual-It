@@ -8,7 +8,7 @@ from gpiozero import DigitalInputDevice
 class Detecteur_Fumee_Publisher(Node):
     def __init__(self):
         super().__init__("Detecteur_fumee")
-        self.sensor = DigitalInputDevice(3, pull_up=None, active_state=False)
+        self.sensor = DigitalInputDevice(14, pull_up=None, active_state=False)
         self.detPub_ = self.create_publisher(Bool, "TopicDetFum",10)
 
         self.detSub_ = self.create_subscription(Bool, "TopicDetFum",self.callBack_funSub,10)

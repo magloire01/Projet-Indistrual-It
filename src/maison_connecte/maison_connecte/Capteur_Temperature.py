@@ -12,50 +12,37 @@ class TemperatureNode(Node):
 
     def __init__(self):
         super().__init__("temperature_node")
-
         # 1. Configuration du capteur
-        # Choisir DHT11 ou DHT22 selon ton modèle
         SENSOR_MODEL = "DHT11"
 
         if SENSOR_MODEL == "DHT11":
             self.sensor = adafruit_dht.DHT11(
                 board.D4,
-                use_pulseio=False
             )
         else:
             self.sensor = adafruit_dht.DHT22(
                 board.D4,
-                use_pulseio=False
             )
 
-        # 2. Creation du Publisher
         self.publisher_ = self.create_publisher(
             Temperature,
             "temperature",
             10
         )
-
-        # 3. Creation du Subscriber
         self.subscriber_ = self.create_subscription(
             Temperature,
             "temperature",
             self.callback_temperature,
             10
         )
-
-        # 4. Timer : lecture toutes les 2 secondes
         self.timer = self.create_timer(
             2.0,
             self.publish_temperature
         )
-
         self.get_logger().info(
             "Temperature Node demarre !"
         )
 
-    # --------------------------
-    # PUBLISHER
-    # --------------------------
     def publish_temperature(self):
 
         try:
@@ -70,7 +57,6 @@ class TemperatureNode(Node):
             msg.temperature = float(temp)
             msg.variance = 0.0
 
-            # Publier la temperature
             self.publisher_.publish(msg)
 
             self.get_logger().info(
@@ -78,14 +64,11 @@ class TemperatureNode(Node):
             )
 
         except RuntimeError as error:
-            # Certaines lectures du DHT peuvent echouer
+
             self.get_logger().warning(
                 f"Erreur lecture capteur : {error}"
             )
 
-    # --------------------------
-    # SUBSCRIBER
-    # --------------------------
     def callback_temperature(self, msg):
 
         temperature = msg.temperature

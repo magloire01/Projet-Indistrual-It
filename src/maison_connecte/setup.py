@@ -24,7 +24,10 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            "Detecteur_Fumee_Pub = maison_connecte.Detecteur_Fumee : main",
+            "Detecteur_Fumee = maison_connecte.Detecteur_Fumee : main",
+            "Capteur_Temperature = maison_connecte.Capteur_Temperature : main",
+            "EcranLCD = maison_connecte.AfficheurOLED : main",
+            "RFID = maison_connecte.RFID_node : main",
         ],
     },
 )
